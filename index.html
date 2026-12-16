@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCL SBI Card vs OCTANE | Shijil’s fuel calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:22px 16px 48px;background:#f4f6fa;color:#122340;font:16px/1.5 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800}a{color:#124cbb}header a{text-decoration:none;font-size:14px}h1{font-size:clamp(30px,5vw,49px);line-height:1.08;letter-spacing:-.05em;margin:32px 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article,section{padding:clamp(13px,3vw,26px);border-radius:20px;background:white;border:1px solid #dde3ec}article{background:repeating-radial-gradient(ellipse at 118% -45%,transparent 0 11px,#ffffff18 12px 13px),linear-gradient(120deg,#063984,#1264c4);color:white;border:none}article+article{background-color:#151928;background-image:repeating-radial-gradient(ellipse at 118% -45%,transparent 0 11px,#ffffff14 12px 13px),linear-gradient(120deg,#111724,#34394c);color:#ffda88}article span,article small{display:block;color:white}article strong{display:block;font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin-top:14px}article span{font-size:14px}article small{margin-top:10px;border-top:1px solid #ffffff40;padding-top:10px}section{margin:16px 0}output{font-size:26px;font-weight:800;color:#1456cf}input{width:100%;margin:14px 0 0;accent-color:#165ede;height:28px;cursor:pointer}small,p,footer,summary{font-size:14px;color:#52617a}select{font:inherit;padding:7px;border:1px solid #ccd6ea;border-radius:10px;background:white;color:inherit}.result{margin:20px 0 10px;background:#dcf7ed;color:#075543;padding:16px;border-radius:14px}.result b{display:block;font-size:21px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 0;text-align:right;border-bottom:1px solid #e4e9f3}td:first-child,th:first-child{text-align:left}tr:last-child{font-weight:800;font-size:16px}.cta{display:block;text-align:center;background:#1656cc;color:white;padding:14px;border-radius:14px;text-decoration:none;font-weight:700;margin-top:20px}summary{cursor:pointer;font-weight:700}footer{margin-top:20px}@media(max-width:500px){article{font-size:13px}article small,article span,table{font-size:12px}.grid{gap:8px}body{font-size:14px}output{font-size:22px}tr:last-child{font-size:14px}}
+</style>
+<header><span>shijil.in / Fuel guide</span><a href="#calc">Calculator ↓</a></header>
+<h1>BPCL SBI Card or OCTANE?</h1>
+<div class="grid">
+<article><b>BPCL SBI Card</b><strong>3.25%</strong><span>Fuel rewards</span><small>13 points per ₹100<br>Up to ₹325 per cycle</small><small>₹499 + GST / year<br>Renewal waived at ₹1 lakh</small></article>
+<article><b>BPCL SBI OCTANE</b><strong>6.25%</strong><span>Fuel rewards</span><small>25 points per ₹100<br>Up to ₹625 per cycle</small><small>₹1,499 + GST / year<br>Renewal waived at ₹2 lakh</small></article>
+</div>
+<p>Both cards also waive 1% fuel surcharge on eligible BPCL payments up to ₹4,000 each, capped at ₹100 a month. GST on the surcharge may still apply.</p>
+<section id="calc">
+<div class="row"><label for="fuel"><b>Monthly BPCL fuel spend</b></label><output id="amount" for="fuel"></output></div>
+<input type="range" min="0" max="20000" step="100" value="5000" id="fuel">
+<small class="row"><span>₹0</span><span>₹10,000</span><span>₹20,000</span></small>
+<p class="row"><label for="year">Compare costs for</label><select id="year"><option value="renew">Renewal year</option><option value="first">First year</option></select></p>
+<div class="result" aria-live="polite"><b id="pick"></b><span id="why"></span></div>
+<table><thead><tr><th>Yearly estimate</th><th>BPCL</th><th>OCTANE</th></tr></thead><tbody id="rows"></tbody></table>
+<small id="tip"></small>
+<a class="cta" href="https://www.sbicard.com/invite/jLQ0jgFVxHP" rel="sponsored noopener" target="_blank">Apply via SBI Card ↗</a>
+<p>Referral link · I may earn a reward. Check that your chosen card and fees appear before applying. Approval is up to SBI Card.</p>
+<details><summary>How the estimate works</summary>
+<p>We compare paying by card with paying the pump price. We assume 12 identical billing cycles, eligible BPCL card payments in ₹100 multiples, each up to ₹4,000, and fuel redemption at ₹1 per 4 points. Actual rounding and merchant coding can change the result.</p>
+<p>We deduct the assumed 1% surcharge plus 18% GST, then credit the waiver up to ₹100 per cycle. The waiver offsets a cost. It adds no extra cash reward.</p>
+<p>First year includes welcome points after paying the joining fee (2,000 regular or 6,000 OCTANE). Renewal assumes the previous year had the same eligible fuel spend and no other purchases. Fees include 18% GST. We assume a full fee waiver at the threshold.</p>
+<p>Excludes non-fuel benefits, redemption charges, interest and late fees. Pay the full bill on time. Avoid spending extra just to qualify for a waiver.</p></details>
+</section>
+<footer>Independent guide · 16 December 2026<br>Check SBI Card terms for <a href="https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card.html">BPCL SBI Card</a> and <a href="https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html">OCTANE</a>.</footer>
+<script>
+const el=id=>document.getElementById(id),money=n=>Math.round(n).toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+function estimate(m,first,i){
+ const reward=Math.min(100,m/100)*[13,25][i]*3, bonus=first?[500,1500][i]:0;
+ const fee=first||12*m<[100000,200000][i]?[499,1499][i]*1.18:0;
+ const cost=12*(m*.0118-Math.min(100,m*.01));
+ return [reward,bonus,-fee||0,-cost||0,reward+bonus-fee-cost]
+}
+function update(){
+ const m=+el('fuel').value,first=el('year').value==='first',a=estimate(m,first,0),b=estimate(m,first,1),best=Math.max(a[4],b[4]);
+ el('amount').textContent=money(m);el('fuel').setAttribute('aria-valuetext',money(m));
+ el('pick').textContent=best<=0?'Skip both for fuel alone':(a[4]>b[4]?'BPCL SBI Card':'OCTANE')+' saves more';
+ el('why').textContent=best<=0?'Neither card covers its costs at this spend.':money(best)+' estimated net savings per year · '+money(Math.abs(a[4]-b[4]))+' ahead of the other card.';
+ el('rows').innerHTML=['Fuel points value','Welcome points value','Fee incl. GST','Unwaived charges¹','Net savings'].map((label,i)=>i===1&&!first?'':'<tr><td>'+label+'</td><td>'+money(a[i])+'</td><td>'+money(b[i])+'</td></tr>').join('');
+ el('tip').textContent='¹ Remaining surcharge and GST after waiver. Rounded to nearest rupee.'+(m>=10000?' Both cards reach their fuel reward cap at ₹10,000 per cycle.':'')+(first?' Welcome rewards apply once only.':' Assumes the same spend last year.');
+}
+el('fuel').oninput=el('year').onchange=update;update()
+</script></html>
